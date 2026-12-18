@@ -1,10 +1,7 @@
-# Blueprint de Render: crea la API (NestJS) y la base Postgres vinculadas.
-# Render → New → Blueprint → selecciona el repo.
 services:
   - type: web
     name: comisiones-api-2
     runtime: node
-    rootDir: backend
     plan: free
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start
@@ -18,9 +15,9 @@ services:
           property: connectionString
       - key: DB_SSL
         value: "true"
-      - key: DB_SYNCHRONIZE # solo para el primer deploy; luego pásalo a "false" (ver README)
+      - key: DB_SYNCHRONIZE
         value: "true"
-      - key: CORS_ORIGIN # pega aquí la URL de Vercel (https://tu-app.vercel.app)
+      - key: CORS_ORIGIN
         sync: false
 
 databases:
